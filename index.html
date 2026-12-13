@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isabella Nails 🦩 — Book tu set en Juana Díaz, PR</title>
+<meta name="description" content="Isabella Nails en Juana Díaz, Puerto Rico. Sets completos y nail art personalizado. Solicita tu cita online.">
+<meta property="og:title" content="Isabella Nails 🦩 — Book tu set">
+<meta property="og:description" content="Uñas en Juana Díaz, PR. Escoge tu servicio, día y hora preferida y solicita tu cita.">
+<meta property="og:image" content="hero.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦩</text></svg>">
+<style>
+  :root{
+    --pink:#ff4f8b; --pink-dark:#e0336f; --pink-soft:#fff0f5; --ink:#1d1a1c;
+    --muted:#6f666c; --line:#f0e2e8; --teal:#00a699; --bg:#fffafc; --card:#fff;
+    --shadow:0 10px 34px rgba(224,51,111,.13); --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px 110px}
+
+  /* Top bar */
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(255,250,252,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:760px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-weight:800;font-size:19px;letter-spacing:-.02em}
+  .brand span{color:var(--pink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--pink);color:#fff;font-weight:700;font-size:15px;padding:12px 22px;border-radius:999px;transition:.18s;box-shadow:0 6px 18px rgba(255,79,139,.35)}
+  .btn:hover{background:var(--pink-dark);transform:translateY(-1px)}
+  .btn:active{transform:scale(.98)}
+  .btn.small{padding:9px 18px;font-size:14px}
+  .btn.ghost{background:#fff;color:var(--pink-dark);border:1.5px solid var(--pink);box-shadow:none}
+  .btn:disabled{background:#e8dde2;color:#a99aa1;box-shadow:none;cursor:not-allowed;transform:none}
+
+  /* Hero / profile (Booksy style) */
+  .hero{position:relative;border-radius:0 0 28px 28px;overflow:hidden}
+  .hero img{width:100%;height:min(52vh,460px);object-fit:cover;object-position:center 38%}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(20,5,12,.55))}
+  .hero-tag{position:absolute;left:18px;bottom:16px;z-index:2;color:#fff;font-size:13px;font-weight:600;background:rgba(0,0,0,.35);padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+  .profile{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin:-34px 4px 0;position:relative;z-index:3}
+  .avatar{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#ffd3e2,#ff8fb5);display:flex;align-items:center;justify-content:center;font-size:38px;border:3px solid #fff;box-shadow:0 6px 18px rgba(224,51,111,.3);margin-top:-58px}
+  h1{font-size:30px;letter-spacing:-.03em;margin-top:10px}
+  h1 .flam{font-size:26px}
+  .sub{color:var(--muted);font-size:15px;margin-top:4px;line-height:1.45}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:var(--pink-soft);color:#8a2a4d;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px}
+  .chip svg{width:14px;height:14px;flex:none}
+  .profile .btn{width:100%;margin-top:18px;padding:15px;font-size:16px}
+
+  section{margin-top:34px}
+  h2{font-size:21px;letter-spacing:-.02em;margin-bottom:6px}
+  .lead{color:var(--muted);font-size:14.5px;line-height:1.5;margin-bottom:16px}
+
+  /* Services */
+  .service{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;gap:14px;align-items:flex-start;margin-bottom:12px;transition:.18s}
+  .service:hover{border-color:#ffc2d6;box-shadow:var(--shadow)}
+  .service .ic{width:48px;height:48px;flex:none;border-radius:14px;background:var(--pink-soft);display:flex;align-items:center;justify-content:center;font-size:23px}
+  .service h3{font-size:16.5px;letter-spacing:-.01em}
+  .service p{color:var(--muted);font-size:14px;line-height:1.5;margin-top:3px}
+  .service .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .price{font-weight:800;font-size:16px}
+  .price small{font-weight:600;color:var(--muted);font-size:12.5px;display:block}
+  .badge{font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#e6f7f5;color:#00796f;padding:4px 9px;border-radius:999px}
+  .badge.soon{background:#fff3d6;color:#8a6100}
+  .grow{flex:1;min-width:0}
+
+  /* Gallery */
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .gallery figure{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#fff}
+  .gallery img{width:100%;height:260px;object-fit:cover}
+  .gallery figcaption{font-size:13px;color:var(--muted);padding:10px 12px;line-height:1.4}
+  .gallery .wide{grid-column:1/-1}
+  .gallery .wide img{height:320px;object-position:center 35%}
+
+  /* About / policies */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .card p{font-size:15px;line-height:1.65;color:#3d353a}
+  .card p+p{margin-top:10px}
+  .policies{list-style:none}
+  .policies li{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.55;color:#3d353a}
+  .policies li:last-child{border-bottom:none;padding-bottom:2px}
+  .policies li:first-child{padding-top:2px}
+  .policies .dot{flex:none;width:24px;height:24px;border-radius:50%;background:var(--pink-soft);display:flex;align-items:center;justify-content:center;font-size:13px}
+
+  footer{margin-top:40px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7;padding:0 10px}
+  footer b{color:var(--ink)}
+
+  /* Sticky mobile book bar */
+  .bookbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+  .bookbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:14px}
+  .bookbar .from{font-size:13px;color:var(--muted);line-height:1.3}
+  .bookbar .from b{display:block;font-size:17px;color:var(--ink)}
+  .bookbar .btn{flex:1;padding:15px;font-size:16px}
+
+  /* Booking sheet */
+  .overlay{position:fixed;inset:0;background:rgba(25,8,16,.55);backdrop-filter:blur(3px);z-index:60;display:none;align-items:flex-end;justify-content:center}
+  .overlay.open{display:flex}
+  .sheet{background:#fff;width:100%;max-width:640px;max-height:92dvh;overflow-y:auto;border-radius:26px 26px 0 0;padding:10px 22px calc(24px + env(safe-area-inset-bottom));animation:up .28s ease}
+  @keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+  @media(min-width:700px){.overlay{align-items:center;padding:20px}.sheet{border-radius:26px}}
+  .grab{width:44px;height:5px;border-radius:99px;background:#ead9e0;margin:6px auto 14px}
+  .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .sheet-head h3{font-size:21px;letter-spacing:-.02em}
+  .sheet-head p{color:var(--muted);font-size:13.5px;margin-top:3px;line-height:1.45}
+  .x{flex:none;width:34px;height:34px;border-radius:50%;background:var(--pink-soft);font-size:16px;color:#8a2a4d;font-weight:700}
+  .steps{display:flex;gap:6px;margin:18px 0 6px}
+  .steps i{flex:1;height:5px;border-radius:99px;background:#f3e0e8}
+  .steps i.on{background:var(--pink)}
+  .step-label{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--pink-dark);margin:14px 0 10px}
+  .opt{width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:15px 16px;margin-bottom:10px;display:flex;justify-content:space-between;gap:12px;align-items:center;transition:.15s}
+  .opt:hover{border-color:#ffc2d6}
+  .opt.sel{border-color:var(--pink);background:var(--pink-soft)}
+  .opt b{font-size:15.5px;display:block}
+  .opt span{color:var(--muted);font-size:13px;line-height:1.4;display:block;margin-top:2px}
+  .opt .p{font-weight:800;white-space:nowrap}
+  .days{display:flex;gap:9px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+  .days::-webkit-scrollbar{display:none}
+  .day{flex:none;width:64px;padding:12px 0 10px;border:1.5px solid var(--line);border-radius:16px;background:#fff;text-align:center;transition:.15s}
+  .day small{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .day b{display:block;font-size:20px;margin:2px 0}
+  .day em{font-style:normal;font-size:11.5px;color:var(--muted)}
+  .day.sel{border-color:var(--pink);background:var(--pink);color:#fff}
+  .day.sel small,.day.sel em{color:#ffd9e7}
+  .times{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .time{padding:13px 0;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-weight:700;font-size:14.5px;transition:.15s}
+  .time.sel{border-color:var(--pink);background:var(--pink);color:#fff}
+  label.f{display:block;font-size:13.5px;font-weight:700;margin:16px 0 7px}
+  input[type=text],input[type=tel],textarea{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:14px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink);outline:none;transition:.15s}
+  input:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,79,139,.15)}
+  textarea{resize:vertical;min-height:84px}
+  .summary{background:var(--pink-soft);border:1px solid #ffd3e2;border-radius:16px;padding:16px;font-size:14.5px;line-height:1.75}
+  .summary b{color:#8a2a4d}
+  .nav{display:flex;gap:10px;margin-top:20px}
+  .nav .btn{flex:1;padding:15px;font-size:15.5px}
+  .nav .btn.ghost{flex:0 0 104px}
+  .note{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:12px;text-align:center}
+  .done-ic{width:74px;height:74px;border-radius:50%;background:#e6f7f5;display:flex;align-items:center;justify-content:center;font-size:36px;margin:8px auto 14px}
+  .msgbox{width:100%;border:1.5px dashed #ffb3cd;background:#fff7fa;border-radius:16px;padding:15px;font-size:14px;line-height:1.65;white-space:pre-wrap;font-family:inherit;color:#3d353a}
+  .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:12px 20px;border-radius:999px;z-index:80;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">Isabella<span>Nails</span> 🦩</div>
+    <button class="btn small" onclick="openBooking()">Book now</button>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="hero.jpg" alt="Set de uñas largas con diseño colorido hecho por Isabella">
+  <div class="hero-tag">✨ Set by Isabella</div>
+</div>
+
+<main class="wrap">
+  <div class="profile">
+    <div class="avatar">🦩</div>
+    <h1>Isabella Nails <span class="flam">🦩</span></h1>
+    <p class="sub">Uñas con diseño personalizado, hechas con calma y detalle. Escoge tu servicio, tu día y tu hora preferida — y solicita tu cita aquí mismo.</p>
+    <div class="meta">
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Juana Díaz, PR</span>
+      <span class="chip">💅 Nail art personalizado</span>
+      <span class="chip">📅 Cita previa</span>
+    </div>
+    <button class="btn" onclick="openBooking()">Book tu cita</button>
+  </div>
+
+  <section id="servicios">
+    <h2>Servicios</h2>
+    <p class="lead">Precios desde — el total final depende del largo y el diseño, y Isabella te lo confirma antes de tu cita. Sin sorpresas.</p>
+
+    <article class="service">
+      <div class="ic">💅</div>
+      <div class="grow">
+        <h3>Set completo con diseño</h3>
+        <p>Set largo con el diseño que quieras: colores, patrones, french con twist — como el de la foto.</p>
+        <div class="foot">
+          <div class="price">desde $25<small>precio final según diseño</small></div>
+          <button class="btn small" onclick="openBooking('set')">Book</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="service">
+      <div class="ic">🎨</div>
+      <div class="grow">
+        <h3>Nail art personalizado</h3>
+        <p>Trae tu idea o tu foto de referencia y la recreamos a tu estilo. Cuéntale el diseño al solicitar tu cita.</p>
+        <div class="foot">
+          <div class="price">a cotizar<small>según el diseño</small></div>
+          <button class="btn small" onclick="openBooking('art')">Book</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="service">
+      <div class="ic">✨</div>
+      <div class="grow">
+        <h3>Acrílico <span class="badge soon">Pronto</span></h3>
+        <p>Isabella está empezando a bregar con acrílico. Muy pronto vas a poder bookearlo aquí.</p>
+        <div class="foot">
+          <div class="price">pronto<small>en preparación</small></div>
+          <button class="btn small" disabled>Pronto</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="galeria">
+    <h2>Su trabajo</h2>
+    <p class="lead">Sets recientes de Isabella. ¿Quieres algo así? Solicita tu cita y mándale tu idea.</p>
+    <div class="gallery">
+      <figure class="wide"><img src="hero.jpg" alt="Uñas largas con diseño rosa, azul y verde"><figcaption>Set completo — rosa, azul y verde, todo a mano. 💗💙💚</figcaption></figure>
+      <figure><img src="set-1.jpg" alt="Detalle del set de uñas colorido"><figcaption>Detalle del diseño, uña por uña.</figcaption></figure>
+      <figure><img src="hero.jpg" alt="Set de uñas de Isabella, otra vista" style="object-position:center 70%"><figcaption>Largo y color sin miedo. 🦩</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <h2>Sobre Isabella</h2>
+    <div class="card">
+      <p>Isabella hace uñas en <b>Juana Díaz, Puerto Rico</b>, y está creciendo su clientela set a set. Su estilo: largo, color y diseño en cada uña — nada de sets aburridos.</p>
+      <p>Ahora mismo está empezando a bregar con <b>acrílico</b>, así que vienen servicios nuevos pronto. Mientras tanto, book tu set y sé de las primeras en su página. 🦩</p>
+    </div>
+  </section>
+
+  <section id="politicas">
+    <h2>Antes de bookear</h2>
+    <div class="card">
+      <ul class="policies">
+        <li><span class="dot">📍</span><span><b>Juana Díaz, PR.</b> La dirección exacta te la confirma Isabella al aprobar tu cita.</span></li>
+        <li><span class="dot">💬</span><span>Esto es una <b>solicitud de cita</b>: escoges servicio, día y hora preferida, y Isabella te confirma disponibilidad y precio final.</span></li>
+        <li><span class="dot">🎨</span><span>Si tienes foto de referencia del diseño que quieres, menciónalo en las notas y tenla lista pa' enviársela.</span></li>
+        <li><span class="dot">⏰</span><span>Los sets con diseño toman su tiempo — ven con calma y sin prisa.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <b>Isabella Nails 🦩</b> · Juana Díaz, Puerto Rico<br>
+    Hecha con amor pa' que te bookeen. 💅
+  </footer>
+</main>
+
+<div class="bookbar">
+  <div class="bookbar-in">
+    <div class="from">Sets desde<b>$25</b></div>
+    <button class="btn" onclick="openBooking()">Book tu cita</button>
+  </div>
+</div>
+
+<!-- Booking sheet -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Solicitar cita">
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="sheet-head">
+      <div>
+        <h3 id="sheetTitle">Solicita tu cita 🦩</h3>
+        <p id="sheetSub">Isabella te confirma disponibilidad y precio final.</p>
+      </div>
+      <button class="x" onclick="closeBooking()" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="steps" id="steps"><i></i><i></i><i></i><i></i></div>
+    <div id="stepBody"></div>
+    <div class="nav" id="sheetNav"></div>
+    <p class="note" id="sheetNote"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SERVICES = {
+  set:{name:"Set completo con diseño", desc:"Set largo con el diseño que quieras", price:"desde $25"},
+  art:{name:"Nail art personalizado", desc:"Tu idea o foto de referencia, a tu estilo", price:"a cotizar"}
+};
+const TIMES = ["9:00 AM","10:00 AM","11:00 AM","12:00 PM","1:00 PM","2:00 PM","3:00 PM","4:00 PM","5:00 PM","6:00 PM"];
+const state = {step:1, service:null, date:null, time:null, name:"", phone:"", notes:""};
+
+const overlay=document.getElementById('overlay'), body=document.getElementById('stepBody'),
+      nav=document.getElementById('sheetNav'), note=document.getElementById('sheetNote'),
+      stepsEl=document.getElementById('steps');
+
+function openBooking(service){
+  if(service) state.service=service;
+  state.step = state.service ? 2 : 1;
+  overlay.classList.add('open'); document.body.style.overflow='hidden';
+  render();
+}
+function closeBooking(){ overlay.classList.remove('open'); document.body.style.overflow=''; }
+overlay.addEventListener('click',e=>{ if(e.target===overlay) closeBooking(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeBooking(); });
+
+function fmtDate(d){
+  return d.toLocaleDateString('es-PR',{weekday:'long',day:'numeric',month:'long'});
+}
+function nextDays(n){
+  const out=[], today=new Date(); today.setHours(0,0,0,0);
+  for(let i=1;i<=n;i++){ const d=new Date(today); d.setDate(today.getDate()+i); out.push(d); }
+  return out;
+}
+function toast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+function render(){
+  [...stepsEl.children].forEach((el,i)=>el.classList.toggle('on', i<state.step));
+  note.textContent='';
+  if(state.step===1) renderService();
+  else if(state.step===2) renderWhen();
+  else if(state.step===3) renderDetails();
+  else renderDone();
+}
+
+function renderService(){
+  body.innerHTML = `<div class="step-label">Paso 1 · Escoge tu servicio</div>` +
+    Object.entries(SERVICES).map(([id,s])=>`
+      <button class="opt ${state.service===id?'sel':''}" onclick="pickService('${id}')">
+        <span><b>${s.name}</b><span>${s.desc}</span></span><span class="p">${s.price}</span>
+      </button>`).join('') +
+    `<button class="opt" disabled style="opacity:.55;cursor:not-allowed">
+        <span><b>Acrílico</b><span>Isabella está empezando con acrílico</span></span><span class="p">pronto ✨</span>
+      </button>`;
+  nav.innerHTML = `<button class="btn" ${state.service?'':'disabled'} onclick="go(2)">Continuar</button>`;
+}
+function pickService(id){ state.service=id; render(); }
+
+function renderWhen(){
+  const days=nextDays(14);
+  body.innerHTML = `<div class="step-label">Paso 2 · Día y hora preferida</div>
+    <div class="days">` + days.map(d=>{
+      const iso=d.toISOString().slice(0,10);
+      return `<button class="day ${state.date===iso?'sel':''}" onclick="pickDate('${iso}')">
+        <small>${d.toLocaleDateString('es-PR',{weekday:'short'}).replace('.','')}</small>
+        <b>${d.getDate()}</b><em>${d.toLocaleDateString('es-PR',{month:'short'}).replace('.','')}</em>
+      </button>`;}).join('') + `</div>
+    <div class="times">` + TIMES.map(t=>`
+      <button class="time ${state.time===t?'sel':''}" onclick="pickTime('${t}')">${t}</button>`).join('') + `</div>`;
+  nav.innerHTML = `<button class="btn ghost" onclick="go(1)">Atrás</button>
+    <button class="btn" ${state.date&&state.time?'':'disabled'} onclick="go(3)">Continuar</button>`;
+  note.textContent='Es tu hora preferida — Isabella te confirma si está disponible o te ofrece otra.';
+}
+function pickDate(iso){ state.date=iso; render(); }
+function pickTime(t){ state.time=t; render(); }
+
+function renderDetails(){
+  const d=new Date(state.date+'T12:00:00'), s=SERVICES[state.service];
+  body.innerHTML = `<div class="step-label">Paso 3 · Tus datos</div>
+    <div class="summary">
+      💅 <b>${s.name}</b> · ${s.price}<br>
+      📅 <b>${fmtDate(d)}</b> · ${state.time} (hora preferida)<br>
+      📍 Juana Díaz, PR
+    </div>
+    <label class="f" for="fName">Tu nombre</label>
+    <input type="text" id="fName" placeholder="Ej. María" autocomplete="name" value="${state.name.replace(/"/g,'&quot;')}">
+    <label class="f" for="fPhone">Tu teléfono</label>
+    <input type="tel" id="fPhone" placeholder="Ej. 787-555-1234" autocomplete="tel" value="${state.phone.replace(/"/g,'&quot;')}">
+    <label class="f" for="fNotes">Notas pa' Isabella <span style="color:var(--muted);font-weight:500">(opcional)</span></label>
+    <textarea id="fNotes" placeholder="El diseño que quieres, largo, foto de referencia…">${state.notes}</textarea>`;
+  nav.innerHTML = `<button class="btn ghost" onclick="go(2)">Atrás</button>
+    <button class="btn" onclick="submitBooking()">Solicitar cita 🦩</button>`;
+  note.textContent='Al solicitar se prepara tu mensaje listo pa\' enviárselo a Isabella. Ella te confirma disponibilidad y precio final.';
+}
+
+function bookingMessage(){
+  const d=new Date(state.date+'T12:00:00'), s=SERVICES[state.service];
+  let m=`Hola Isabella 🦩 Quiero solicitar una cita de uñas.\n\n`+
+    `💅 Servicio: ${s.name} (${s.price})\n`+
+    `📅 Día: ${fmtDate(d)}\n`+
+    `⏰ Hora preferida: ${state.time}\n`+
+    `📍 Juana Díaz, PR\n`+
+    `🙋 Nombre: ${state.name}\n`+
+    `📱 Teléfono: ${state.phone}`;
+  if(state.notes.trim()) m+=`\n🎨 Notas: ${state.notes.trim()}`;
+  m+=`\n\n¿Me confirmas disponibilidad y precio final? ¡Gracias! 💗`;
+  return m;
+}
+
+function submitBooking(){
+  state.name=document.getElementById('fName').value.trim();
+  state.phone=document.getElementById('fPhone').value.trim();
+  state.notes=document.getElementById('fNotes').value;
+  if(!state.name){ toast('Pon tu nombre pa\' continuar 🙋'); document.getElementById('fName').focus(); return; }
+  if(state.phone.replace(/\D/g,'').length<7){ toast('Pon un teléfono válido pa\' que te confirme 📱'); document.getElementById('fPhone').focus(); return; }
+  state.step=4; render();
+}
+
+function renderDone(){
+  const msg=bookingMessage();
+  body.innerHTML = `<div class="done-ic">🦩</div>
+    <h3 style="text-align:center;font-size:20px">¡Tu solicitud está lista!</h3>
+    <p style="text-align:center;color:var(--muted);font-size:14px;line-height:1.55;margin:8px 0 16px">
+      Copia este mensaje y envíaselo a Isabella por DM o texto.<br>Ella te confirma disponibilidad y precio final. 💅</p>
+    <div class="msgbox" id="msgBox">${msg.replace(/</g,'&lt;')}</div>`;
+  nav.innerHTML = `<button class="btn ghost" onclick="go(3)">Editar</button>
+    <button class="btn" onclick="copyMsg()">Copiar mensaje 📋</button>`;
+  note.innerHTML = `<a href="#" onclick="shareMsg(event)" style="color:var(--pink-dark);font-weight:700">Compartir mensaje…</a>`;
+}
+async function copyMsg(){
+  try{ await navigator.clipboard.writeText(bookingMessage()); toast('Mensaje copiado 📋 ¡Envíalo a Isabella!'); }
+  catch(e){ toast('Selecciona el mensaje y cópialo manual 📋'); }
+}
+async function shareMsg(e){
+  e.preventDefault();
+  if(navigator.share){ try{ await navigator.share({title:'Cita — Isabella Nails 🦩', text:bookingMessage()}); }catch(_){} }
+  else copyMsg();
+}
+function go(step){ state.step=step; render(); document.querySelector('.sheet').scrollTop=0; }
+</script>
+</body>
+</html>
