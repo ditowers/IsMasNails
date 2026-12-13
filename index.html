@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Isabella Nails 🦩 — Book tu set en Juana Díaz, PR</title>
-<meta name="description" content="Isabella Nails en Juana Díaz, Puerto Rico. Sets completos y nail art personalizado. Solicita tu cita online.">
-<meta property="og:title" content="Isabella Nails 🦩 — Book tu set">
+<title>IsMa's Nails 🦩 — Book tu set en Juana Díaz, PR</title>
+<meta name="description" content="IsMa's Nails en Juana Díaz, Puerto Rico. Sets completos y nail art personalizado. Solicita tu cita online.">
+<meta property="og:title" content="IsMa's Nails 🦩 — Book tu set">
 <meta property="og:description" content="Uñas en Juana Díaz, PR. Escoge tu servicio, día y hora preferida y solicita tu cita.">
 <meta property="og:image" content="hero.jpg">
 <meta property="og:type" content="website">
@@ -148,7 +148,7 @@
 
 <header class="topbar">
   <div class="topbar-in">
-    <div class="brand">Isabella<span>Nails</span> 🦩</div>
+    <div class="brand">IsMa's<span>Nails</span> 🦩</div>
     <button class="btn small" onclick="openBooking()">Book now</button>
   </div>
 </header>
@@ -161,7 +161,7 @@
 <main class="wrap">
   <div class="profile">
     <div class="avatar">🦩</div>
-    <h1>Isabella Nails <span class="flam">🦩</span></h1>
+    <h1>IsMa's Nails <span class="flam">🦩</span></h1>
     <p class="sub">Uñas con diseño personalizado, hechas con calma y detalle. Escoge tu servicio, tu día y tu hora preferida — y solicita tu cita aquí mismo.</p>
     <div class="meta">
       <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Juana Díaz, PR</span>
@@ -243,7 +243,7 @@
   </section>
 
   <footer>
-    <b>Isabella Nails 🦩</b> · Juana Díaz, Puerto Rico<br>
+    <b>IsMa's Nails 🦩</b> · Juana Díaz, Puerto Rico<br>
     Hecha con amor pa' que te bookeen. 💅
   </footer>
 </main>
@@ -409,7 +409,7 @@ async function copyMsg(){
 }
 async function shareMsg(e){
   e.preventDefault();
-  if(navigator.share){ try{ await navigator.share({title:'Cita — Isabella Nails 🦩', text:bookingMessage()}); }catch(_){} }
+  if(navigator.share){ try{ await navigator.share({title:"Cita — IsMa's Nails 🦩", text:bookingMessage()}); }catch(_){} }
   else copyMsg();
 }
 function go(step){ state.step=step; render(); document.querySelector('.sheet').scrollTop=0; }
