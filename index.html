@@ -173,6 +173,7 @@
       <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>A domicilio</span>
       <span class="chip">💅 Gel tips · almendra o cuadrada</span>
       <span class="chip">📅 Cita previa</span>
+      <a class="chip" href="https://www.instagram.com/ismas_nails" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">📸 @ismas_nails</a>
     </div>
     <button class="btn" onclick="openBooking()">Book tu cita</button>
   </div>
@@ -441,17 +442,19 @@ function renderDone(){
   body.innerHTML = `<div class="done-ic">🦩</div>
     <h3 style="text-align:center;font-size:20px">¡Tu solicitud está lista!</h3>
     <p style="text-align:center;color:var(--muted);font-size:14px;line-height:1.55;margin:8px 0 16px">
-      ${state.photos.length?'Comparte el mensaje con tus fotos y envíaselo a Isabella por DM o texto.':'Copia este mensaje y envíaselo a Isabella por DM o texto.'}<br>Ella te confirma disponibilidad y precio final. 💅</p>
+      ${state.photos.length?'Toca el botón: se copia tu mensaje y se abre el DM de Isabella en Instagram pa\' que lo pegues y adjuntes tus fotos.':'Toca el botón: se copia tu mensaje y se abre el DM de Isabella en Instagram pa\' que lo pegues y lo envíes.'}<br>Ella te confirma disponibilidad y precio final. 💅</p>
     <div class="msgbox" id="msgBox">${msg.replace(/</g,'&lt;')}</div>
     ${state.photos.length?`<div class="photo-grid">${state.photos.map((p,i)=>`
       <div class="photo-thumb"><img src="${p.url}" alt="Foto de referencia ${i+1}"></div>`).join('')}</div>`:''}`;
   nav.innerHTML = `<button class="btn ghost" onclick="go(3)">Editar</button>
-    ${state.photos.length
-      ? `<button class="btn" onclick="shareMsg(event)">Compartir mensaje + fotos 📸</button>`
-      : `<button class="btn" onclick="copyMsg()">Copiar mensaje 📋</button>`}`;
-  note.innerHTML = state.photos.length
-    ? `<a href="#" onclick="copyMsg();return false" style="color:var(--pink-dark);font-weight:700">O copia solo el mensaje…</a>`
-    : `<a href="#" onclick="shareMsg(event)" style="color:var(--pink-dark);font-weight:700">Compartir mensaje…</a>`;
+    <button class="btn" onclick="sendInstagram()">Enviar por Instagram 📸</button>`;
+  note.innerHTML = `<a href="#" onclick="shareMsg(event)" style="color:var(--pink-dark);font-weight:700">${state.photos.length?'O comparte mensaje + fotos…':'O comparte el mensaje…'}</a>
+    &nbsp;·&nbsp;<a href="#" onclick="copyMsg();return false" style="color:var(--pink-dark);font-weight:700">Copiar</a>`;
+}
+async function sendInstagram(){
+  try{ await navigator.clipboard.writeText(bookingMessage()); }catch(e){}
+  toast('Mensaje copiado 📋 Pégalo en el DM de Isabella');
+  setTimeout(()=>{ window.open('https://ig.me/m/ismas_nails','_blank'); }, 450);
 }
 async function copyMsg(){
   try{ await navigator.clipboard.writeText(bookingMessage()); toast('Mensaje copiado 📋 ¡Envíalo a Isabella!'); }
