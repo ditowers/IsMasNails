@@ -254,6 +254,7 @@
       <input id="clubName" placeholder="Tu nombre" autocomplete="name">
       <input id="clubCode" placeholder="Código que te dé Isabella al terminar tu set" autocomplete="off">
       <button class="btn" style="width:100%" onclick="punchCard()">Ponchar mi tarjeta 🦩</button>
+      <button class="btn ghost" id="clubReset" style="width:100%;margin-top:8px;display:none" onclick="resetClub()">Canjear recompensa y empezar de nuevo 🎉</button>
       <p style="font-size:13px;color:var(--muted);margin:10px 0 0">Guarda esta página en tu pantalla de inicio pa' tener tu tarjeta siempre a la mano. Isabella confirma tus sellos al bookear.</p>
     </div>
   </section>
@@ -500,6 +501,7 @@ function renderClub(){
   const s=clubState(), box=document.getElementById('stamps'); if(!box) return;
   box.innerHTML=[0,1,2,3,4].map(i=>`<div class="stamp ${i<s.stamps?'on':''}">${i<s.stamps?'🦩':(i+1)}</div>`).join('');
   document.getElementById('clubName').value=s.name||'';
+  document.getElementById('clubReset').style.display=s.stamps>=5?'block':'none';
   document.getElementById('clubStatus').textContent = s.stamps>=5
     ? '¡ERES FUERTE, HERMOSA, CAPAZ E IMPARABLE! 🎉 Enséñasela a Isabella en tu próximo booking pa\' tu recompensa.'
     : (s.stamps? `Llevas ${s.stamps} de 5 sellos${s.name?', '+s.name:''}. ¡Sigue así! 💗` : 'Todavía no tienes sellos — tu primer set empieza tu tarjeta.');
@@ -517,6 +519,15 @@ function punchCard(){
   document.getElementById('clubCode').value='';
   renderClub();
   toast(s.stamps>=5?'¡ERES FUERTE, HERMOSA, CAPAZ E IMPARABLE! 🎉':'¡Ponchada! 🦩 '+s.stamps+' de 5');
+}
+function resetClub(){
+  const s=clubState();
+  if(s.stamps<5) return;
+  if(!confirm('¿Isabella ya te dio tu recompensa? Tu tarjeta vuelve a 0 de 5 pa\' empezar otra vez.')) return;
+  s.cycles=(s.cycles||0)+1; s.stamps=0; s.dates=[];
+  localStorage.setItem(CLUB_KEY,JSON.stringify(s));
+  renderClub();
+  toast('¡Tarjeta nueva! 🦩 A juntar sellos otra vez');
 }
 renderClub();
 </script>
