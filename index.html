@@ -510,12 +510,13 @@ function punchCard(){
   const code=document.getElementById('clubCode').value.trim().toUpperCase();
   if(name) s.name=name;
   if(s.stamps>=5){ toast('¡Ya completaste tu tarjeta! 🎉'); localStorage.setItem(CLUB_KEY,JSON.stringify(s)); renderClub(); return; }
-  if(code!=='FLAMINGO'){ toast('Ese código no es — pídeselo a Isabella al terminar tu set 🦩'); return; }
+  const WORDS=['BRILLAS','REINA','DIOSA','ICONICA','LEYENDA'];
+  if(code!==WORDS[s.stamps]){ toast('Esa no es la palabra de este sello — Isabella te la dice al terminar tu set 🦩'); return; }
   s.stamps=Math.min(5,s.stamps+1); s.dates.push(new Date().toISOString().slice(0,10));
   localStorage.setItem(CLUB_KEY,JSON.stringify(s));
   document.getElementById('clubCode').value='';
   renderClub();
-  toast(s.stamps>=5?'¡Tarjeta completa! 🎉':'¡Ponchada! 🦩 '+s.stamps+' de 5');
+  toast(s.stamps>=5?'¡LEYENDA! 🎉 Tarjeta completa':'¡Ponchada! 🦩 '+s.stamps+' de 5');
 }
 renderClub();
 </script>
