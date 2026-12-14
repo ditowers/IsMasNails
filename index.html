@@ -148,6 +148,12 @@
   .photo-thumb{position:relative;width:76px;height:76px;border-radius:14px;overflow:hidden;border:1.5px solid #ffd3e2}
   .photo-thumb img{width:100%;height:100%;object-fit:cover;display:block}
   .photo-x{position:absolute;top:3px;right:3px;width:24px;height:24px;border:none;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:14px;line-height:1;cursor:pointer;padding:0}
+
+  .club-card{background:linear-gradient(135deg,#fff0f5,#ffe3ee);border:1.5px solid #f7b8d0;border-radius:18px;padding:18px;text-align:center}
+  .stamps{display:flex;justify-content:center;gap:10px;margin:14px 0}
+  .stamp{width:48px;height:48px;border-radius:50%;border:2px dashed #e88bb4;display:flex;align-items:center;justify-content:center;font-size:22px;background:#fff;color:#e88bb4}
+  .stamp.on{background:#ff5c9e;border-style:solid;color:#fff}
+  .club-card input{width:100%;padding:12px;border:1.5px solid #f0c4d8;border-radius:12px;font-size:16px;text-align:center;margin:6px 0;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -234,6 +240,21 @@
     <div class="card">
       <p>Isabella hace uñas <b>a domicilio</b> — ella llega a ti. Trabaja con <b>gel tips</b> en la forma que pidas: almendra, cuadrada, la que te guste. Su estilo: color y diseño en cada uña — nada de sets aburridos.</p>
       <p>Ahora mismo está empezando a bregar con <b>acrílico</b>, así que vienen servicios nuevos pronto. Mientras tanto, book tu set y sé de las primeras en su página. 🦩</p>
+    </div>
+  </section>
+
+
+  <section id="club">
+    <h2>IsMa's Nails Club 🦩</h2>
+    <div class="club-card">
+      <p style="margin:0"><b>Tu tarjeta de ponchado, en tu teléfono.</b><br>
+      Cada set que te hagas con Isabella = <b>1 sello</b>. Junta <b>5 sellos</b> y tu próximo set tiene recompensa. 💅</p>
+      <div class="stamps" id="stamps"></div>
+      <p id="clubStatus" style="margin:4px 0 10px;color:var(--muted);font-size:14px"></p>
+      <input id="clubName" placeholder="Tu nombre" autocomplete="name">
+      <input id="clubCode" placeholder="Código que te dé Isabella al terminar tu set" autocomplete="off">
+      <button class="btn" style="width:100%" onclick="punchCard()">Ponchar mi tarjeta 🦩</button>
+      <p style="font-size:13px;color:var(--muted);margin:10px 0 0">Guarda esta página en tu pantalla de inicio pa' tener tu tarjeta siempre a la mano. Isabella confirma tus sellos al bookear.</p>
     </div>
   </section>
 
@@ -471,6 +492,32 @@ async function shareMsg(e){
   if(files.length) toast('Adjunta tus fotos en el chat con Isabella 📸');
 }
 function go(step){ state.step=step; render(); document.querySelector('.sheet').scrollTop=0; }
+
+/* IsMa's Nails Club — tarjeta de ponchado */
+const CLUB_KEY='ismas-club-v1';
+function clubState(){ try{return JSON.parse(localStorage.getItem(CLUB_KEY))||{name:'',stamps:0,dates:[]}}catch(e){return{name:'',stamps:0,dates:[]}} }
+function renderClub(){
+  const s=clubState(), box=document.getElementById('stamps'); if(!box) return;
+  box.innerHTML=[0,1,2,3,4].map(i=>`<div class="stamp ${i<s.stamps?'on':''}">${i<s.stamps?'🦩':(i+1)}</div>`).join('');
+  document.getElementById('clubName').value=s.name||'';
+  document.getElementById('clubStatus').textContent = s.stamps>=5
+    ? '¡Tarjeta completa! 🎉 Enséñasela a Isabella en tu próximo booking pa\' tu recompensa.'
+    : (s.stamps? `Llevas ${s.stamps} de 5 sellos${s.name?', '+s.name:''}. ¡Sigue así! 💗` : 'Todavía no tienes sellos — tu primer set empieza tu tarjeta.');
+}
+function punchCard(){
+  const s=clubState();
+  const name=document.getElementById('clubName').value.trim();
+  const code=document.getElementById('clubCode').value.trim().toUpperCase();
+  if(name) s.name=name;
+  if(s.stamps>=5){ toast('¡Ya completaste tu tarjeta! 🎉'); localStorage.setItem(CLUB_KEY,JSON.stringify(s)); renderClub(); return; }
+  if(code!=='FLAMINGO'){ toast('Ese código no es — pídeselo a Isabella al terminar tu set 🦩'); return; }
+  s.stamps=Math.min(5,s.stamps+1); s.dates.push(new Date().toISOString().slice(0,10));
+  localStorage.setItem(CLUB_KEY,JSON.stringify(s));
+  document.getElementById('clubCode').value='';
+  renderClub();
+  toast(s.stamps>=5?'¡Tarjeta completa! 🎉':'¡Ponchada! 🦩 '+s.stamps+' de 5');
+}
+renderClub();
 </script>
 </body>
 </html>
