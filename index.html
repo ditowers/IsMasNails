@@ -502,7 +502,7 @@ function renderClub(){
   box.innerHTML=[0,1,2,3,4].map(i=>`<div class="stamp ${i<s.stamps?'on':''}">${i<s.stamps?'🦩':(i+1)}</div>`).join('');
   document.getElementById('clubName').value=s.name||'';
   document.getElementById('clubReset').style.display=s.stamps>=5?'block':'none';
-  const _sets=[['ERES','FUERTE','HERMOSA','CAPAZ','IMPARABLE'],['TU','LUZ','INSPIRA','A','TODAS'],['NACISTE','PARA','BRILLAR','SIN','MIEDO'],['TU','VALOR','NO','TIENE','LIMITES'],['REINA','TU','HISTORIA','APENAS','COMIENZA'],['ERES','ARTE','MAGIA','Y','PODER']];
+  const _sets=[['ERES','FUERTE','HERMOSA','CAPAZ','IMPARABLE'],['TU','LUZ','INSPIRA','A','TODAS'],['NACISTE','PARA','BRILLAR','SIN','MIEDO'],['TU','VALOR','NO','TIENE','LIMITES']];
   document.getElementById('clubStatus').textContent = s.stamps>=5
     ? '¡'+_sets[(s.cycles||0)%_sets.length].join(' ')+'! 🎉 Enséñasela a Isabella en tu próximo booking pa\' tu recompensa.'
     : (s.stamps? `Llevas ${s.stamps} de 5 sellos${s.name?', '+s.name:''}. ¡Sigue así! 💗` : 'Todavía no tienes sellos — tu primer set empieza tu tarjeta.');
@@ -518,8 +518,6 @@ function punchCard(){
     ['TU','LUZ','INSPIRA','A','TODAS'],
     ['NACISTE','PARA','BRILLAR','SIN','MIEDO'],
     ['TU','VALOR','NO','TIENE','LIMITES'],
-    ['REINA','TU','HISTORIA','APENAS','COMIENZA'],
-    ['ERES','ARTE','MAGIA','Y','PODER']
   ];
   const WORDS=WORD_SETS[(s.cycles||0)%WORD_SETS.length];
   if(code!==WORDS[s.stamps]){ toast('Esa no es la palabra de este sello — Isabella te la dice al terminar tu set 🦩'); return; }
